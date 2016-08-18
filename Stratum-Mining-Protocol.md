@@ -26,6 +26,7 @@ This process creates a unique merkle root for the new block header, which can th
 Connection uses 'mining.subscribe' to subscribe to work from the server.
 
 Server result response contains:
+
     result[0] = "mining.notify", "ae6812eb4cd7735a302a8a9dd95cf71f" - Unique string used for the subscription
     result[1] = ExtraNonce1, used for building the coinbase.
     result[2] = Extranonce2_size, the number of bytes that the miner users for its ExtraNonce2 counter 
@@ -40,6 +41,7 @@ Server result response contains:
     "00000002", "1c2ac4af", "504e86b9", false], "id": null, "method": "mining.notify"}\n
 This is sent at regular intervals by the server. It should be sent almost immediately after an acknowledge subscription.
 Work pushes contain:
+
     params[0] = Job ID. This is included when miners submit a results so work can be matched with proper transactions.
     params[1] = Hash of previous block. Used to build the header.
     params[2] = Coinbase (part 1). The miner inserts ExtraNonce1 and ExtraNonce2 after this section of the coinbase.
@@ -56,6 +58,7 @@ Work pushes contain:
     Client: {"params": ["slush.miner1", "password"], "id": 2, "method": "mining.authorize"}\n
     Server: {"error": null, "id": 2, "result": true}\n
 Client authorizes a worker using the method "mining.authorize". Client request contains:
+
     params[0] = Worker Name
     params[1] = Worker Password (can be "" or omitted if server does not require passwords)
 
@@ -69,6 +72,7 @@ Server response is "result": true for successful authorization, "result": false 
 Miners submit shares using the method "mining.submit".
 
 Client submissions contain:
+
     params[0] = Worker Name
     params[1] = Job ID
     params[2] = ExtraNonce 2
